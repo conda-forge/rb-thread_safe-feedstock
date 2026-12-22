@@ -1,0 +1,58 @@
+schema_version: 1
+
+context:
+  name: thread_safe
+  version: "0.3.6"
+  ruby_min: "3.3"
+
+package:
+  name: rb-thread_safe
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 9ed7072821b51c57e8d6b7011a8e282e25aeea3a4065eab326e43f66f063b05a
+
+build:
+  number: 3
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/thread_safe.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r thread_safe -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r thread_safe -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/thread_safe
+  license: Apache-2.0
+  license_file: ${{ name }}-${{ version }}/LICENSE
+  summary: A collection of data structures and utilities to make thread-safe programming in Ruby easier
+  documentation: https://www.rubydoc.info/gems/thread_safe
+  repository: https://github.com/ruby-concurrency/thread_safe
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - jdmarques
+    - rudispr
+    - conda-forge/ruby
